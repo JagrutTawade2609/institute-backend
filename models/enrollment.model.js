@@ -3,7 +3,7 @@ import mongoose, { Schema } from "mongoose";
 const enrollSchema = new Schema({
     studentId: {type: Schema.Types.ObjectId, ref: "students", required: true},
     courseId: {type: Schema.Types.ObjectId, ref: "courses", required: true},
-    enrollmentDate: Date, 
+    enrollmentDate: {type: Date, default: Date.now},
     status: { type: String, enum: ["Active", "Completed"]}
 })
 
